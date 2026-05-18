@@ -102,3 +102,5 @@ sequenceDiagram
         FastAPI->>API: HTTP POST /progress (Status Msg)
         API-->>UI: Broadcast via SignalR (ReceiveProgress)
     end
+
+
