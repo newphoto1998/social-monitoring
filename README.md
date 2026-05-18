@@ -27,7 +27,8 @@
 
 
 **3.2 Bot Control (จัดการบอท):** สั่งรันและดูสถานะบอทรายตัว
-![Uploading botcontrol.png…]()
+<img width="1114" height="592" alt="botcontrol" src="https://github.com/user-attachments/assets/0b16d282-3a4b-43a3-ae6a-9bba368e5f25" />
+
 
 ### 4. Data Explorer (ระบบดูข้อมูล)
 - **By URL:** แสดงข้อมูลเฉพาะจากการดึงด้วยเป้าหมาย URL
@@ -78,6 +79,9 @@
 
 
 
+## 📊 System Architecture & Flowchart
+
+```mermaid
 sequenceDiagram
     autonumber
     participant UI as React (Frontend)
