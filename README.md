@@ -84,10 +84,10 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    participant UI as React (Frontend)
-    participant API as C# .NET API & SignalR
-    participant Worker as C# BackgroundWorker
-    participant FastAPI as Python FastAPI (Scraper)
+    participant UI as "React (Frontend)"
+    participant API as "C# .NET API & SignalR"
+    participant Worker as "C# BackgroundWorker"
+    participant FastAPI as "Python FastAPI (Scraper)"
 
     Note over UI,FastAPI: 1. Manual Bot Execution
     UI->>API: HTTP POST (Start Bot)
