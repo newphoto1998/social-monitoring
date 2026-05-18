@@ -1,0 +1,20 @@
+CREATE TABLE SOCIAL_POSTS (
+    POST_KEY        VARCHAR2(50) PRIMARY KEY,
+    BOT_ID          NUMBER(10),
+    PLATFORM        VARCHAR2(20),       -- 'PANTIP', 'FACEBOOK', 'IG', 'TIKTOK'
+    TOPIC_NAME      NVARCHAR2(500),     -- หัวข้อ หรือ Caption แรก
+    CONTENT_TEXT    NCLOB,              -- เนื้อหาโพสต์/Caption ทั้งหมด
+    AUTHOR_NAME     NVARCHAR2(200),     -- ชื่อ Account / Username
+    POST_URL        VARCHAR2(1000),     -- Link ไปยังโพสต์นั้นๆ
+    
+    -- Engagement (ใช้ Mapping ตามความเหมาะสม)
+    ENG_LIKE        NUMBER(12) DEFAULT 0, -- Likes / Heart
+    ENG_COMMENT     NUMBER(12) DEFAULT 0, -- Comments
+    ENG_SHARE       NUMBER(12) DEFAULT 0, -- Share / Retweet / Repost
+    ENG_SAVE        NUMBER(12) DEFAULT 0, -- **เพิ่มสำหรับ IG/TikTok (ยอด Save)**
+    
+    -- Multimedia & Tracking
+    VIEW_COUNT      NUMBER(15) DEFAULT 0, -- **สำคัญมากสำหรับ TikTok/IG (ยอดวิววิดีโอ)**
+    POST_DATE       TIMESTAMP,            -- วันที่โพสต์จริง
+    IMP_DATE        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

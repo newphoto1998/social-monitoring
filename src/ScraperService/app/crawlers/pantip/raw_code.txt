@@ -1,0 +1,292 @@
+import requests
+import time
+import os
+from datetime import datetime
+from bs4 import BeautifulSoup
+import pandas as pd
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+import urllib3
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+# --- ฟังก์ชันแปลงวันที่เดิมของคุณ ---
+def clean_thai_date(thai_date_str):
+    thai_months = {
+        "มกราคม": "01", "กุมภาพันธ์": "02", "มีนาคม": "03", "เมษายน": "04",
+        "พฤษภาคม": "05", "มิถุนายน": "06", "กรกฎาคม": "07", "สิงหาคม": "08",
+        "กันยายน": "09", "ตุลาคม": "10", "พฤศจิกายน": "11", "ธันวาคม": "12"
+    }
+    try:
+        parts = thai_date_str.replace("เวลา", "").replace("น.", "").split()
+        day = parts[0].zfill(2)
+        month = thai_months[parts[1]]
+        year = int(parts[2]) - 543
+        time_str = parts[3] + ":00"
+        return f"{year}-{month}-{day} {time_str}"
+    except:
+        return None
+
+
+def save_bulk_to_csharp(bot_id, platform, data_list):
+    url = "https://localhost:7097/api/Bot/save-bulk"
+    
+    payload = {
+        "botId": int(bot_id),
+        "platform": platform,
+        "posts": data_list 
+    }
+    
+    try:
+        response = requests.post(url, json=payload, verify=False)
+        if response.status_code == 200:
+            print(f"Successfully saved {len(data_list)} posts.")
+    except Exception as e:
+        print(f"Error: {e}")
+
+
+# --- ฟังก์ชันหลักที่จะถูกเรียกจาก FastAPI ---
+def run_pantip_crawler(bot_id, target_url,end_time, csharp_api_url):
+
+   
+    try:
+        payload = {
+                    "botId": int(bot_id),
+                    "progress": "เริ่มทำงาน",
+                    "isRunning": True,
+                    "isSuccess": False
+                 }
+        response = requests.post(csharp_api_url, json=payload, verify=False, timeout=10)
+        print(f"Status Code: {response.status_code}") # เช็คว่าได้ 200 หรือไม่
+    except Exception as e:
+        print(f"ส่งข้อมูลไม่สำเร็จ: {e}")
+
+    username = "phachrphlfxngsmuthr@gmail.com"
+    password = "P@ssw0rd_99!"
+    # 1) สร้าง WebDriver
+    options = Options()
+    # options.add_argument("--headless") # เปิดอันนี้ถ้าจะรันบน Server โดยไม่โชว์หน้าจอ browser
+    options.add_experimental_option("detach", True)
+    driver = webdriver.Chrome(options=options)
+    
+    try:
+        # 2) เปิดหน้าเว็บ
+        
+        requests.post(csharp_api_url, json={
+            "botId": int(bot_id),
+            "progress": f"เปิดหน้าเว็บ",
+            "isRunning": False,
+            "isSuccess": True,
+            "currentTime": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        },verify=False, timeout=10)
+
+        driver.get("https://pantip.com")
+        driver.find_element(By.LINK_TEXT, "เข้าสู่ระบบ / สมัครสมาชิก").click()
+        time.sleep(3)
+
+        
+        # 3)การระบุ และ ค้นหา element ในหน้าเว็บ
+        submit_button = driver.find_element(By.CSS_SELECTOR, "button[type='submit']")
+        driver.execute_script("arguments[0].scrollIntoView();", submit_button)
+        time.sleep(3)
+
+        #5) กรอก username และ password
+        driver.find_element(By.ID, "member_email").send_keys(username)
+        driver.find_element(By.ID, "member_password").send_keys(password)
+
+        # 6) คลิกปุ่ม บันทึก
+        driver.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+        time.sleep(3)
+
+        #7 เลื่อนลงมาจนเจอคำว่า "เลือกห้อง"
+        try:
+            # เปลี่ยนจาก By.NAME เป็น By.XPATH
+            wait = WebDriverWait(driver, 10)
+            focus_room_topic = driver.find_element(By.XPATH, "//*[contains(text(), 'เลือกห้อง')]")
+            
+            # เลื่อนจอลงมาให้เห็น
+            driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", focus_room_topic)
+            print("เจอหัวข้อ 'เลือกห้อง' แล้ว")
+            
+        except Exception as e:
+            print(f"เกิดข้อผิดพลาด: หาคำว่า 'เลือกห้อง' ไม่เจอ เพราะ {e}")
+
+        #9 เลือกหัวข้อ
+        # ใช้ CSS Selector เจาะจงคลาสที่มีคำว่า jatujak
+        selector = "a.gtm-forum-link-home-recommend.gtm-forum-home-recommend-jatujak"
+        try:
+            wait = WebDriverWait(driver, 10)
+            # รอ Link เกิด แล้วค่อยกดปุ่ม
+            target = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, selector)))
+
+            driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", target)
+            time.sleep(1)
+
+            # คลิก
+            target.click()
+            
+            # สลับหน้าต่างไปที่ Tab ใหม่ที่เพิ่งเปิด (จาก target="_blank")
+            driver.switch_to.window(driver.window_handles[-1])
+            time.sleep(2)
+            print("เข้าสู่หน้าจตุจักรเรียบร้อย!")
+
+        except Exception as e:
+            print(f"เกิดข้อผิดพลาด: ไม่สามารถเข้า หน้าจตุจักร เพราะ{e}")
+
+        # 10 เลือนลงมาที่ หัวข้อ กระทู้ล่าสุด
+        try:
+
+            focus_room_topic_latest = driver.find_element(By.XPATH, "//div[contains(text(), 'กระทู้ล่าสุด')]")
+            
+            # เลื่อนจอลงมาให้เห็น
+            driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", focus_room_topic_latest)
+            print("เจอหัวข้อ 'เลือกห้อง' แล้ว")
+
+
+        except Exception as e:
+            print(f"เกิดข้อผิดพลาด: ไม่สามารถเลื่อนลงมาที่ หัวข้อ กระทู้ล่าสุด เพราะ{e}")
+
+
+        limit_date = datetime(2026, 2, 18)
+        isRun = True
+        dataObjCSV = []
+        dataObjJSON = []
+        count = 0
+
+        while isRun:
+            soup = BeautifulSoup(driver.page_source, "html.parser")
+            items = soup.select("ul.pt-list.pt-list-item__full-title.pt-list__type-a li.pt-list-item")
+            
+            for i in items:
+                try:
+                    # 1. ดึงชื่อหัวข้อ
+                    title_el = i.select_one("li.pt-list-item div.pt-list-item__title h2")
+                    title = title_el.get_text(strip=True) if title_el else "ไม่มีชื่อหัวข้อ"
+
+                    # 2. ดึงชื่อ Member (หา h5)
+                    member_el = i.find("h5")
+                    member = member_el.get_text(strip=True) if member_el else "ไม่ระบุชื่อ"
+
+                    # 3. ดึงวันที่จาก Attribute 'title' ใน span
+                    info_span = i.select_one(".pt-list-item__info span")
+                    raw_date = info_span.get('title') if info_span else None
+                    # นำไปเข้าฟังก์ชันแปลงเวลาที่คุณสร้างไว้
+                    formatted_date = clean_thai_date(raw_date) if raw_date else "N/A"
+
+                    # 4. ดึง Stats (Comment & Vote)
+                    comment_el = i.select_one("li.pt-list-item div.pt-list-item__stats span.pt-li_stats-comment")
+                    comment = comment_el.get_text(strip=True).replace('message', '').strip() if comment_el else "0"
+
+                    # 5. ดึง vote
+                    vote_el = i.select_one("li.pt-list-item div.pt-list-item__stats span.pt-li_stats-vote")
+                    vote = vote_el.get_text(strip=True).replace('add_box', '').strip() if vote_el else "0"
+                    
+                    # 6. ดึง Link
+                    link = el.get('href') if (el := i.select_one("li.pt-list-item a.gtm-latest-topic")) else "ไม่มี link"
+                    # 6.1 แสดงผล
+                    print(f"{title} | {member} | {formatted_date} | {comment} | {vote} | {link}")
+
+                    # 7. เก็บใส่ list
+                    
+                    # 8. เก็บข้อมูล
+                    dataObjCSV.append({
+                        'หัวข้อ': title,
+                        'คนโพส': member,
+                        'วันที่โพส': formatted_date,
+                        'จำนวนความคิดเห็น': comment,
+                        'จำนวนโหวต': vote
+                    })
+
+                    dataObjJSON.append({
+                        'TopicName': title,
+                        'ContentText': title,
+                        'AuthorName': member,
+                        'PostUrl': link,
+                        'LikeCount': 0,
+                        'CommentCount': comment,
+                        'ShareCount': vote,
+                        'SaveCount': 0,
+                        'ViewCount': 0,
+                        'PostDate': datetime.strptime(formatted_date, "%Y-%m-%d %H:%M:%S").isoformat() if formatted_date else None
+
+
+                    })
+
+                    if limit_date > datetime.strptime(formatted_date, "%Y-%m-%d %H:%M:%S"):
+                        print('หมดเวลา')
+                        isRun = False
+                        break
+                            
+                       
+                    
+                        
+                    count += 1
+                        
+                        # --- [หัวใจสำคัญ] ส่ง Progress ไปที่ C# API ทุกๆ 5 โพสต์ ---
+                    if count % 5 == 0:
+                        print(f"ดูดได้ {count} โพสต์แล้ว)")
+                        progress_msg = f"ดูดได้ {count} โพสต์แล้ว)"
+                        try:
+                            payload = {
+                                            "botId": int(bot_id),
+                                            "progress": progress_msg,
+                                            "isRunning": True,
+                                            "isSuccess": False,
+                                            "currentTime": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+                                        }
+                            response = requests.post(csharp_api_url, json=payload, verify=False, timeout=10)
+                            print(f"Status Code: {response.status_code}") # เช็คว่าได้ 200 หรือไม่
+                        except Exception as e:
+                            print(f"ส่งข้อมูลไม่สำเร็จ: {e}")
+
+                        # ตรวจสอบเงื่อนไขเวลา
+                    if limit_date > datetime.strptime(formatted_date, "%Y-%m-%d %H:%M:%S"):
+                        print('หมดเวลา')
+                        isRun = False
+                        break
+                            
+                except Exception as e:
+                    continue
+            
+            if not isRun: break
+            
+            # เลื่อนจอเพื่อโหลดข้อมูลเพิ่ม
+            driver.execute_script("window.scrollBy(0, 2000)")
+            time.sleep(2)
+
+        # 5. บันทึกลง database
+        save_bulk_to_csharp(bot_id, "PANTIP", dataObjJSON)
+
+        # 6. บันทึกผลลัพธ์ลง CSV
+        folder_name = 'output_data'
+        if not os.path.exists(folder_name):
+            os.makedirs(folder_name)
+        print(f"✅ สร้างโฟลเดอร์ {folder_name} เรียบร้อยแล้ว")
+        df = pd.DataFrame(dataObjCSV)
+        file_path = os.path.join(folder_name, f'pantip_bot_{bot_id}.csv')
+        df.to_csv(file_path, index=False, encoding='utf-8-sig')
+        print(f"💾 บันทึกข้อมูลลงใน {file_path}")
+
+        # 7. รายงาน C# ว่าเสร็จแล้ว
+        # requests.post(csharp_api_url, json={
+        #     "botId": int(bot_id),
+        #     "progress": f"เสร็จสมบูรณ์! ทั้งหมด {count} โพสต์",
+        #     "isRunning": False,
+        #     "isSuccess": True,
+        #     "currentTime": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        # },verify=False, timeout=10)
+
+    except Exception as e:
+        # รายงาน Error ไปที่ C#
+        requests.post(csharp_api_url, json={
+            "botId": int(bot_id),
+            "progress": f"เกิดข้อผิดพลาด: {str(e)}",
+            "isRunning": False,
+            "isSuccess": False,
+            "currentTime": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        },verify=False, timeout=10)
+    finally:
+        driver.quit()

@@ -1,0 +1,182 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\python\\SocialBot\\src\\BackendAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|d:\\python\\socialbot\\src\\backendapi\\backendapi\\controllers\\botcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|solutionrelative:backendapi\\controllers\\botcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|d:\\python\\socialbot\\src\\backendapi\\backendapi\\worker\\myschedulerworker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|solutionrelative:backendapi\\worker\\myschedulerworker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|d:\\python\\socialbot\\src\\backendapi\\backendapi\\backendapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|solutionrelative:backendapi\\backendapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|d:\\python\\socialbot\\src\\backendapi\\backendapi\\dbmodels\\applicationcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|solutionrelative:backendapi\\dbmodels\\applicationcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|d:\\python\\socialbot\\src\\backendapi\\backendapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|solutionrelative:backendapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|d:\\python\\socialbot\\src\\backendapi\\backendapi\\viewmodels\\botprogressdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|solutionrelative:backendapi\\viewmodels\\botprogressdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|d:\\python\\socialbot\\src\\backendapi\\backendapi\\viewmodels\\postdatadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|solutionrelative:backendapi\\viewmodels\\postdatadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|d:\\python\\socialbot\\src\\backendapi\\backendapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|solutionrelative:backendapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|d:\\python\\socialbot\\src\\backendapi\\backendapi\\viewmodels\\dashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|solutionrelative:backendapi\\viewmodels\\dashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|d:\\python\\socialbot\\src\\backendapi\\backendapi\\viewmodels\\socialpostdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F89B871-83BF-4090-AD2B-E65CC6FA6607}|BackendAPI\\BackendAPI.csproj|solutionrelative:backendapi\\viewmodels\\socialpostdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MySchedulerWorker.cs",
+              "DocumentMoniker": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\Worker\\MySchedulerWorker.cs",
+              "RelativeDocumentMoniker": "BackendAPI\\Worker\\MySchedulerWorker.cs",
+              "ToolTip": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\Worker\\MySchedulerWorker.cs",
+              "RelativeToolTip": "BackendAPI\\Worker\\MySchedulerWorker.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAmwEMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-11T05:00:07.438Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BackendAPI.csproj",
+              "DocumentMoniker": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\BackendAPI.csproj",
+              "RelativeDocumentMoniker": "BackendAPI\\BackendAPI.csproj",
+              "ToolTip": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\BackendAPI.csproj",
+              "RelativeToolTip": "BackendAPI\\BackendAPI.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-11T04:59:42.894Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ApplicationContext.cs",
+              "DocumentMoniker": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\DBModels\\ApplicationContext.cs",
+              "RelativeDocumentMoniker": "BackendAPI\\DBModels\\ApplicationContext.cs",
+              "ToolTip": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\DBModels\\ApplicationContext.cs",
+              "RelativeToolTip": "BackendAPI\\DBModels\\ApplicationContext.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAA3wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-11T03:27:40.643Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BotController.cs",
+              "DocumentMoniker": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\Controllers\\BotController.cs",
+              "RelativeDocumentMoniker": "BackendAPI\\Controllers\\BotController.cs",
+              "ToolTip": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\Controllers\\BotController.cs",
+              "RelativeToolTip": "BackendAPI\\Controllers\\BotController.cs",
+              "ViewState": "AgIAAF4BAAAAAAAAAAAswCYDAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-20T08:20:38.429Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PostDataDTO.cs",
+              "DocumentMoniker": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\ViewModels\\PostDataDTO.cs",
+              "RelativeDocumentMoniker": "BackendAPI\\ViewModels\\PostDataDTO.cs",
+              "ToolTip": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\ViewModels\\PostDataDTO.cs",
+              "RelativeToolTip": "BackendAPI\\ViewModels\\PostDataDTO.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAADwvzIAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T04:29:14.38Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BotProgressDto.cs",
+              "DocumentMoniker": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\ViewModels\\BotProgressDto.cs",
+              "RelativeDocumentMoniker": "BackendAPI\\ViewModels\\BotProgressDto.cs",
+              "ToolTip": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\ViewModels\\BotProgressDto.cs",
+              "RelativeToolTip": "BackendAPI\\ViewModels\\BotProgressDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-22T18:10:59.81Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\Program.cs",
+              "RelativeDocumentMoniker": "BackendAPI\\Program.cs",
+              "ToolTip": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\Program.cs",
+              "RelativeToolTip": "BackendAPI\\Program.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA4AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-20T08:23:18.239Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "SocialPostDto.cs",
+              "DocumentMoniker": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\ViewModels\\SocialPostDto.cs",
+              "RelativeDocumentMoniker": "BackendAPI\\ViewModels\\SocialPostDto.cs",
+              "ToolTip": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\ViewModels\\SocialPostDto.cs",
+              "RelativeToolTip": "BackendAPI\\ViewModels\\SocialPostDto.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAAwCAAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T07:26:15.357Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "BackendAPI\\appsettings.json",
+              "ToolTip": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\appsettings.json",
+              "RelativeToolTip": "BackendAPI\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAACaAQAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-27T03:37:15.794Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Dashboard.cs",
+              "DocumentMoniker": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\ViewModels\\Dashboard.cs",
+              "RelativeDocumentMoniker": "BackendAPI\\ViewModels\\Dashboard.cs",
+              "ToolTip": "D:\\python\\SocialBot\\src\\BackendAPI\\BackendAPI\\ViewModels\\Dashboard.cs",
+              "RelativeToolTip": "BackendAPI\\ViewModels\\Dashboard.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAowBIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T19:08:09.551Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
